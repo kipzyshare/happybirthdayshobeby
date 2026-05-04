@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Wish</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin:0;
+      font-family: 'Poppins', sans-serif;
+      overflow:hidden;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+      color:#fff;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position:0% 50%;}
+      50% {background-position:100% 50%;}
+      100% {background-position:0% 50%;}
+    }
+
+    .page {
+      position:absolute;
+      width:100%;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      text-align:center;
+      opacity:0;
+      transform:scale(0.95);
+      transition: all 0.8s ease;
+    }
+
+    .active {
+      opacity:1;
+      transform:scale(1);
+      z-index:1;
+    }
+
+    /* TEXT FIX (contrast improvement) */
+    h1, h2, p {
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+
+    p {
+      max-width:600px;
+      line-height:1.6;
+      background: rgba(0,0,0,0.25);
+      padding:15px 20px;
+      border-radius:12px;
+      backdrop-filter: blur(6px);
+    }
+
+    button {
+      padding:12px 25px;
+      border:none;
+      border-radius:25px;
+      background:#ffffff;
+      color:#ff4f7b;
+      font-weight:bold;
+      cursor:pointer;
+      margin-top:20px;
+      transition:0.3s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      background:#ff4f7b;
+      color:#fff;
+    }
+
+    /* Flower animation */
+    .flower {
+      position:absolute;
+      width:25px;
+      height:25px;
+      background: radial-gradient(circle, #ff6b81 40%, #ffb6c1);
+      border-radius:50%;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-100px) rotate(0deg); opacity:1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity:0; }
+    }
+
+    .bouquet {
+      width:220px;
+      height:220px;
+    }
+
+    .center-flower {
+      position:absolute;
+      width:80px;
+      height:80px;
+      background: radial-gradient(circle, #ff758c, #ff7eb3);
+      border-radius:50%;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%);
+      box-shadow:0 0 20px rgba(255,255,255,0.5);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div id="page1" class="page active">
+  <h1>Hi Mei 🎉</h1>
+  <p>I Cant Give U Anything
+    <br>
+    Just Made This Simple Thing For You...</p>
+  <button onclick="nextPage(2)">Open</button>
+</div>
+
+<!-- Page 2 -->
+<div id="page2" class="page">
+  <h2>Happy Birthday 💫</h2>
+  <p>
+    Not just to celebrate the day you were born, but to honor the person you’ve become through every challenge, every quiet battle, and every moment no one else saw.
+    <br><br>
+    I hope this year doesn’t just bring you happiness, but clarity, the kind that helps you understand your worth, your direction, and the impact you have on the people around you.
+    <br><br>
+    You’re still growing, still becoming, and that’s something beautiful. So take this birthday not as a checkpoint, but as a reminder: your story is still unfolding, and the best parts haven’t been written yet.
+  </p>
+  <button onclick="nextPage(3)">Here</button>
+</div>
+
+<!-- Page 3 -->
+<div id="page3" class="page">
+  <h2>This One For Shobeby 🌸</h2>
+  <div class="bouquet">
+  <svg viewBox="0 0 200 200" width="220" height="220">
+    <!-- stems -->
+    <line x1="100" y1="200" x2="80" y2="120" stroke="#4caf50" stroke-width="4"/>
+    <line x1="100" y1="200" x2="120" y2="120" stroke="#4caf50" stroke-width="4"/>
+    <line x1="100" y1="200" x2="100" y2="110" stroke="#4caf50" stroke-width="4"/>
+
+    <!-- flowers -->
+    <circle cx="80" cy="110" r="15" fill="#ff6b81"/>
+    <circle cx="120" cy="110" r="15" fill="#ff9a9e"/>
+    <circle cx="100" cy="95" r="18" fill="#ff758c"/>
+
+    <!-- centers -->
+    <circle cx="80" cy="110" r="5" fill="#fff"/>
+    <circle cx="120" cy="110" r="5" fill="#fff"/>
+    <circle cx="100" cy="95" r="6" fill="#fff"/>
+
+    <!-- leaves -->
+    <ellipse cx="90" cy="150" rx="10" ry="5" fill="#66bb6a" transform="rotate(-30 90 150)"/>
+    <ellipse cx="110" cy="150" rx="10" ry="5" fill="#66bb6a" transform="rotate(30 110 150)"/>
+  </svg>
+</div>
+  </div>
+</div>
+
+<script>
+function nextPage(pageNumber) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + pageNumber).classList.add('active');
+
+  if(pageNumber === 3) startFlowers();
+}
+
+function startFlowers() {
+  for(let i = 0; i < 40; i++) {
+    let flower = document.createElement('div');
+    flower.className = 'flower';
+    flower.style.left = Math.random() * 100 + 'vw';
+    flower.style.animationDuration = (Math.random() * 3 + 3) + 's';
+    document.body.appendChild(flower);
+  }
+}
+</script>
+
+</body>
+</html>
